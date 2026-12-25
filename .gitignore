@@ -67,6 +67,9 @@ coverage/
 # 独立的财务学习站点仓库（有自己的 git 与 remote）
 04-applications/investment-research/finance-ironmao/
 
+# 私人书架单独管理，不随公开工作区提交。
+/07-ai-assets/
+
 # 一次性工具与备份（不入库）
 .tools/
 backups/

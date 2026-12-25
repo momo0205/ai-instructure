@@ -7,6 +7,7 @@
 - 项目清单：**[projects.yaml](projects.yaml)** ← 唯一事实源，新增项目先登记
 - 引导脚本：**[bootstrap.sh](bootstrap.sh)**
 - Agent 规约：**[AGENTS.md](AGENTS.md)**
+- [Notes 正式源码](04-applications/ironmao-notes/)：`git submodule update --init -- 04-applications/ironmao-notes`。私人书架 `07-ai-assets/index.html` 需单独恢复，不随公开仓库分发。
 
 ---
 
@@ -57,6 +58,8 @@ ai-instructure/
 │   └── rea-investigation/          REA 逆向工具实跑记
 │
 ├── 04-applications/                应用
+│   ├── ironmao-notes/              [submodule] notes.ironmao.com，含 /finance
+│   ├── evidence-lab-v2/            [独立仓] Python 研究与复现实验
 │   ├── gridbot/                    加密货币网格交易机器人（Python + Docker）
 │   ├── agent-evidence-lab/         [submodule] Agent 证据实验室（Java + Python）
 │   └── investment-research/
@@ -65,7 +68,7 @@ ai-instructure/
 │       ├── a-stock-strategy/       A 股日线策略回测（uv + 工作台）
 │       ├── mira-server/            Mira HTTP API
 │       ├── mira-automation/        写在 Mira 里的自有脚本备份
-│       └── finance-ironmao/        财务指标学习站（独立仓库）
+│       └── finance-ironmao/        金融课程历史独立版，线上版见 ironmao-notes/app/finance
 │
 ├── 05-mobile/                      Mira 客户端各形态
 │   ├── mira-flutter/               [submodule] Flutter App
@@ -73,6 +76,7 @@ ai-instructure/
 │   ├── mira-pwa/                   PWA / WebView
 │   └── apk-project/                旧 WebView 壳（已归档）
 │
+├── 07-ai-assets/                   私人书架（单独管理，不在公开仓库中）
 ├── docs/
 │   ├── superpowers/specs/          设计文档
 │   ├── superpowers/plans/          实施计划
@@ -96,7 +100,9 @@ ai-instructure/
 | agent-evidence-lab | 子模块 | Java/Maven | 活跃 |
 | jev-decision-lab | 子模块 | Python | 活跃 |
 | paper-deep-dive | 根仓 | 静态站点 | 活跃 |
-| finance-ironmao | 独立仓 | Next.js | 活跃 |
+| ironmao-notes | 子模块，Sites 发布 | Vinext / React | 活跃 |
+| evidence-lab-v2 | 独立仓 | Python 3.13 | 活跃 |
+| finance-ironmao | 独立仓 | Next.js | 参考 |
 | mira-server | 根仓 | FastAPI | 维护 |
 | Mira / a-stock-data | 子模块（第三方） | Python | 维护 |
 | gridbot | 根仓 | Python/Docker | 暂停 |
@@ -104,8 +110,8 @@ ai-instructure/
 | apk-project | 根仓 | Android | 已归档 |
 | superpowers / claude-code-* / skills-repo | 子模块/根仓 | 文档技能 | 参考 |
 
-> **子模块现状**：`.gitmodules` 登记了 8 个路径，其中 `Mira`、`a-stock-data` 是标准子模块；
-> 其余 6 个在本地是独立克隆（`.git` 是目录），父仓只记录 commit 指针。
+> **子模块现状**：`.gitmodules` 登记了 9 个路径，其中 `Mira`、`a-stock-data` 是标准子模块；
+> 其余 7 个在本地是独立克隆（`.git` 是目录），父仓只记录 commit 指针。
 > 新机器执行 `git submodule update --init` 会按 URL 拉取，两种形态都能工作。
 > 长期方案见下方「已知债务」。
 
@@ -167,7 +173,7 @@ python3 .memory/mem.py export    # 把旧索引导出进账本
 1. **历史已重写**（2026-10-24）：用 `git filter-repo` 清除了历史里的 APK、node_modules、构建产物、keystore 与签名密码，`.git` 从 238 MB 降到 **47 MB**。代价是**所有旧的 clone 必须重新克隆**（commit SHA 全变了）。
 2. **APK 不再入库**：`05-mobile/*.apk` 已从索引移除，文件仍在本地。用 `./scripts/publish-apk.sh` 发到 GitHub Releases（需 gh 已登录）。
 3. **签名密钥已从历史清除**：`apk-project` 与 `mira-flutter` 的硬编码密码已移除，密钥文件也不再入库。若要公开发布，仍建议更换签名密钥（旧密钥曾在本机明文出现）。
-4. **6 个项目是「独立克隆 + 子模块登记」双形态**：功能可用但语义模糊，长期建议统一为清单克隆（见 `projects.yaml`）。
+4. **7 个项目是「独立克隆 + 子模块登记」双形态**：功能可用但语义模糊，长期建议统一为清单克隆（见 `projects.yaml`）。
 5. **DSH 技能**：`AGENTS.md` 引用的 Superpowers 技能尚未注册为 DSH 原生 skill，目前需按文件路径读取。
 
 ---

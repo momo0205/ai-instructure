@@ -22,3 +22,6 @@
 [submodule "04-applications/agent-evidence-lab"]
 	path = 04-applications/agent-evidence-lab
 	url = https://github.com/momo0205/agent-evidence-lab.git
+[submodule "04-applications/ironmao-notes"]
+	path = 04-applications/ironmao-notes
+	url = https://github.com/momo0205/agent-engineering-notes.git

@@ -62,6 +62,27 @@ projects:
     notes: 已被 mira-flutter 取代
 
   # ---------- 04 应用 ----------
+  - id: ironmao-notes
+    name: IronMao 工程笔记与金融图解课程
+    path: 04-applications/ironmao-notes
+    kind: submodule
+    remote: https://github.com/momo0205/agent-engineering-notes
+    runtime: node-vinext
+    entry: app/page.tsx
+    run: npm ci && npm run dev
+    state: active
+    notes: notes.ironmao.com 的正式维护目录；发布使用原 Sites 项目。个人资产独立保存。
+
+  - id: evidence-lab-v2
+    name: Evidence Lab 研究实验室
+    path: 04-applications/evidence-lab-v2
+    kind: external
+    runtime: python
+    entry: README.md
+    run: python3.13 -m pytest -q
+    state: active
+    notes: 研究和发布分离。private 仅限本机；公开研究包随 ironmao-notes 保存。
+
   - id: mira-server
     name: Mira HTTP API 服务端
     path: 04-applications/investment-research/mira-server
@@ -99,8 +120,8 @@ projects:
     remote: https://github.com/momo0205/finance-ironmao
     entry: README.md
     run: npm install && npm run dev
-    state: active
-    notes: 独立仓库；父仓 .gitignore 排除，需单独 clone
+    state: reference
+    notes: 原版独立仓库。线上课程在 04-applications/ironmao-notes/app/finance 维护。
 
   - id: gridbot
     name: 加密货币网格交易机器人
