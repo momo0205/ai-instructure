@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+test('the replay emits decisions and persisted task identity from the pinned Runtime', () => {
+  const entry = fileURLToPath(new URL('./run.mjs', import.meta.url))
+  const run = spawnSync(process.execPath, [entry], { encoding: 'utf8' })
+  assert.ifError(run.error)
+  assert.equal(run.status, 0, run.stderr)
+  const trace = JSON.parse(run.stdout)
+  assert.equal(trace.source.commit, '8c32a9dc5d72c033816c6a8110b37f40cf94fba4')
+
+  const { observe, auto, explicit, followUp, restart } = trace.scenarios
+  assert.equal(observe.trigger.text, explicit.trigger.text)
+  assert.equal(auto.trigger.text, explicit.trigger.text)
+  assert.equal(followUp.trigger.text, explicit.trigger.text)
+  assert.equal(explicit.trigger.addressed, 'mention')
+  assert.equal(observe.trigger.addressed, null)
+  assert.equal(auto.trigger.addressed, null)
+  assert.equal(followUp.trigger.addressed, null)
+  assert.deepEqual(observe.tickets, [])
+  assert.equal(observe.decision.kind, 'ignore')
+  assert.equal(observe.decision.ticketId, null)
+  assert.equal(observe.decision.wouldAccept, true)
+  assert.equal(auto.decision.kind, 'accept')
+  assert.equal(auto.decision.ticketId, auto.ticket.id)
+  assert.equal(auto.ticket.mandate.strength, 'inferred')
+  assert.deepEqual(auto.ticket.mandate.rules, ['copy'])
+  assert.notEqual(auto.ticket.id, explicit.ticket.id)
+  assert.equal(explicit.mode, 'observe')
+  assert.equal(explicit.decision.ticketId, explicit.ticket.id)
+  assert.equal(explicit.ticket.mandate.strength, 'explicit')
+  assert.equal(followUp.ticketId, explicit.ticket.id)
+  assert.equal(followUp.deliveredTriggerId, followUp.trigger.id)
+  assert.equal(followUp.evaluationId, null)
+  assert.equal(followUp.newDecisions, 0)
+  assert.equal(followUp.newTickets, 0)
+  assert.equal(restart.before.ticketId, restart.after.ticketId)
+  assert.equal(restart.after.ticketId, explicit.ticket.id)
+  assert.deepEqual(restart.before.assignments.map(item => item.state), ['running'])
+  assert.deepEqual(restart.after.assignments.map(item => item.state), ['ended', 'running'])
+  assert.equal(restart.after.assignments[0].id, restart.before.assignments[0].id)
+  assert.equal(restart.after.assignments[0].endedReason, 'hostRestarted')
+  assert.notEqual(restart.after.assignments[1].id, restart.before.assignments[0].id)
+  assert.match(restart.recoveryNoteDelivered, /host restarted/)
+})

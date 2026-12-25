@@ -1,0 +1,11 @@
+{
+  "name": "agy-powertools-mods-cli-resume",
+  "displayName": "CLI Resume Exporter",
+  "version": "1.0.0",
+  "description": "Export Antigravity sessions as Codex-style terminal resume commands (cd '<workspace>' && agy --resume <id>) with automatic Desktop-to-CLI session bridging.",
+  "suggestedPrompts": [
+    "Export the current session as an agy --resume command",
+    "Run /cli-resume to copy the terminal resume command",
+    "Bridge this desktop conversation to agy CLI"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "NODE_USE_ENV_PROXY": "0"
+  },
+  "restart_policy": "always",
+  "display_name": "CLI Resume UI Injector",
+  "description": "Injects native titlebar button and conversation menu action to export Codex-style agy --resume commands."
+}

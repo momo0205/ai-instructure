@@ -1,0 +1,210 @@
+version: 1
+updated_at: 2026-12-25
+purpose: Codex 任务派发与独立 Review 项目组路由表（与根目录 projects.yaml 配合使用）
+
+groups:
+  - id: G1
+    name: 核心应用与实验平台
+    default_dispatch_modes: [code, experiment, review]
+    guardrails:
+      - 实验原始输出（events/results）冻结后不可倒改，修复只用于未来运行或离线复算
+      - 涉及 notes.ironmao.com 发布前须完成本地产物与独立代码 Review
+    projects:
+      - id: evidence-lab-v2
+        path: 04-applications/evidence-lab-v2
+        state: active
+        in_projects_yaml: true
+        verify_cmd: .venv/bin/pytest
+        notes: M2 选优工具 R2 已受监督采用并复用。轨迹研究未触发升级，下一题是外层搜索。
+      - id: agent-evidence-lab
+        path: 04-applications/agent-evidence-lab
+        state: archived
+        in_projects_yaml: true
+        verify_cmd: ./mvnw test
+        notes: 旧版归档，不再自动派发旧验收任务。
+      - id: ironmao-notes
+        path: 04-applications/ironmao-notes
+        state: active
+        in_projects_yaml: true
+        verify_cmd: npm run typecheck && npm run verify
+        notes: 正式网站，金融课程维护在 app/finance。
+
+  - id: G2
+    name: 专题研究与内容实验室
+    default_dispatch_modes: [research, experiment, docs, review]
+    guardrails:
+      - 实验题面严禁泄露后续修复提交或标准答案（防泄题审查）
+      - 区分论文报告数字、本地复算结果与真实模型实测结果，不得混写口径
+    projects:
+      - id: superagent-replay
+        path: 03-research/superagent-replay
+        state: reference
+        in_projects_yaml: true
+        verify_cmd: node --test replay.test.mjs
+      - id: weekly-2026-12-19
+        path: 03-research/weekly-2026-12-19
+        state: active
+        in_projects_yaml: false
+        notes: RSI-Drift / Recurva 已上线第 39 版；后续留存 Magpie 限流与 Harness 上下文循环线索
+      - id: ai-concepts-2026-12
+        path: 03-research/ai-concepts-2026-12
+        state: active
+        in_projects_yaml: false
+        notes: 含 RCI / SearchEvo / Freehand / EvalOpt / OPD / MFlashKV / world-models 选题设计
+      - id: jev-decision-lab
+        path: 03-research/jev-decision-lab
+        state: active
+        in_projects_yaml: true
+        verify_cmd: uv sync && pytest
+        notes: 需推进正式实测与保留集对照
+      - id: paper-deep-dive
+        path: 03-research/paper-deep-dive
+        state: active
+        in_projects_yaml: true
+        verify_cmd: python3 -m http.server 8001
+      - id: review-bottleneck
+        path: 03-research/review-bottleneck
+        state: reference
+        in_projects_yaml: false
+        notes: 已完成第二版深度文章与 8 张 SVG 配图
+      - id: magpie-loop-structure
+        path: 03-research/magpie-loop-structure
+        state: reference
+        in_projects_yaml: false
+        notes: 已完成 kstack 文章与 5 张手绘 SVG
+      - id: ai-infra
+        path: 03-research/ai-infra
+        state: reference
+        in_projects_yaml: false
+      - id: rea-investigation
+        path: 03-research/rea-investigation
+        state: reference
+        in_projects_yaml: true
+      - id: claude-code-source
+        path: 03-research/claude-code-source
+        state: reference
+        in_projects_yaml: true
+      - id: claude-reviews-claude
+        path: 03-research/claude-code-analysis/claude-reviews-claude
+        state: reference
+        in_projects_yaml: true
+
+  - id: G3
+    name: 投研工具与量化策略
+    default_dispatch_modes: [code, data, review]
+    guardrails:
+      - investment-team 走根目录 AGENTS.md 独立投研协议，其 private/ 严禁纳入通用派发
+      - Mira 与 a-stock-data 为第三方上游子模块，禁止直接修改源码
+      - 不得将 TUSHARE_TOKEN 或交易所密钥写入日志、测试快照或提交记录
+    projects:
+      - id: a-stock-strategy
+        path: 04-applications/investment-research/a-stock-strategy
+        state: active
+        in_projects_yaml: true
+        verify_cmd: uv sync && .venv/bin/python -m strategy serve
+      - id: finance-ironmao
+        path: 04-applications/investment-research/finance-ironmao
+        state: reference
+        in_projects_yaml: true
+        verify_cmd: npm run build
+        notes: 独立仓库，父仓 .gitignore 排除
+      - id: mira-server
+        path: 04-applications/investment-research/mira-server
+        state: maintenance
+        in_projects_yaml: true
+      - id: mira-automation
+        path: 04-applications/investment-research/mira-automation
+        state: maintenance
+        in_projects_yaml: true
+      - id: mira
+        path: 04-applications/investment-research/Mira
+        state: maintenance
+        in_projects_yaml: true
+        readonly: true
+      - id: a-stock-data
+        path: 04-applications/investment-research/a-stock-data
+        state: maintenance
+        in_projects_yaml: true
+        readonly: true
+      - id: gridbot
+        path: 04-applications/gridbot
+        state: paused
+        in_projects_yaml: true
+
+  - id: G4
+    name: 客户端与移动端
+    default_dispatch_modes: [code, review]
+    guardrails:
+      - 不在受限沙箱内执行 Flutter/Gradle 完整打包，构建类验证交给本地终端
+      - 严禁提交 key.properties、*.keystore 与 APK 产物
+    projects:
+      - id: mira-flutter
+        path: 05-mobile/mira-flutter
+        state: active
+        in_projects_yaml: true
+        verify_cmd: flutter test
+      - id: mira-client
+        path: 05-mobile/mira-client
+        state: maintenance
+        in_projects_yaml: true
+      - id: mira-pwa
+        path: 05-mobile/mira-pwa
+        state: maintenance
+        in_projects_yaml: true
+      - id: apk-project
+        path: 05-mobile/apk-project
+        state: archived
+        in_projects_yaml: true
+
+  - id: G5
+    name: Agent 工具链与工作区治理
+    default_dispatch_modes: [docs, scripts, review]
+    guardrails:
+      - 记忆回写统一通过 ./scripts/mem-commit.sh 提交 .memory/ledger.jsonl
+      - 父仓代码/文档并发修改走独立 worktree + 短命分支
+      - 外部模型协作仅发送公开或合成案例
+    projects:
+      - id: agy-cli-resume
+        path: 02-agent-tools/agy-cli-resume
+        state: active
+        in_projects_yaml: true
+        verify_cmd: npm test
+      - id: superpowers
+        path: superpowers
+        state: active
+        in_projects_yaml: true
+      - id: skills-repo
+        path: 02-agent-tools/skills-repo
+        state: maintenance
+        in_projects_yaml: true
+      - id: drawio-generator
+        path: 02-agent-tools/drawio-generator
+        state: maintenance
+        in_projects_yaml: true
+        verify_cmd: npm ci && npm run build
+      - id: workspace-governance
+        path: .
+        state: active
+        in_projects_yaml: false
+        notes: 覆盖 projects.yaml、AGENTS.md、.memory/、home/、AI 工作室协作与监控方案
+
+  - id: G6
+    name: 基础设施与运维参考
+    default_dispatch_modes: [docs, review]
+    guardrails:
+      - 禁止在手册或脚本中暴露真实服务器敏感凭据与私钥
+    projects:
+      - id: infrastructure-guides
+        path: 01-infrastructure
+        state: reference
+        in_projects_yaml: true
+      - id: antigravity-notes
+        path: 03-research/agy-pro-subscription.md
+        state: reference
+        in_projects_yaml: false
+        notes: 含 03-research/priceai-antigravity.md，记录订阅规则与 AGY 权限核对
+
+excluded_from_general_dispatch:
+  - id: investment-team
+    path: 04-applications/investment-research/investment-team
+    reason: 按根目录 AGENTS.md 走专属投研协议；private/ 含个人账户与交易记录，严格隔离

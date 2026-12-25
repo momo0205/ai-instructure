@@ -76,6 +76,7 @@ ai-instructure/
 │   ├── mira-pwa/                   PWA / WebView
 │   └── apk-project/                旧 WebView 壳（已归档）
 │
+├── 06-game/                        游戏原型、概念图与验收快照（独立私有仓）
 ├── 07-ai-assets/                   私人书架（单独管理，不在公开仓库中）
 ├── docs/
 │   ├── superpowers/specs/          设计文档
@@ -97,7 +98,7 @@ ai-instructure/
 |---|---|---|---|
 | mira-flutter | 子模块 | Flutter | 活跃 |
 | a-stock-strategy | 根仓 | Python/uv | 活跃 |
-| agent-evidence-lab | 子模块 | Java/Maven | 活跃 |
+| agent-evidence-lab | 子模块 | Java/Maven | 归档 |
 | jev-decision-lab | 子模块 | Python | 活跃 |
 | paper-deep-dive | 根仓 | 静态站点 | 活跃 |
 | ironmao-notes | 子模块，Sites 发布 | Vinext / React | 活跃 |

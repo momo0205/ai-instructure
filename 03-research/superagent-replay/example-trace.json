@@ -1,0 +1,150 @@
+{
+  "source": {
+    "repository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+    "commit": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4"
+  },
+  "scenarios": {
+    "observe": {
+      "mode": "observe",
+      "trigger": {
+        "id": "48c29a3d94f5e7d5f90d16f676426fa3",
+        "text": "把副标题改成“浏览网页”",
+        "thread": "feishu:oc_team:om_1",
+        "sender": "ou_alice",
+        "addressed": null
+      },
+      "decision": {
+        "kind": "ignore",
+        "strength": "inferred",
+        "reasons": [
+          {
+            "code": "observed",
+            "values": {
+              "text": "文案修订符合 copy 规则"
+            }
+          }
+        ],
+        "ticketId": null,
+        "wouldAccept": true
+      },
+      "tickets": []
+    },
+    "auto": {
+      "mode": "auto",
+      "trigger": {
+        "id": "330bd8b3496310bfb105a4c2fccb5e75",
+        "text": "把副标题改成“浏览网页”",
+        "thread": "feishu:oc_team:om_2",
+        "sender": "ou_alice",
+        "addressed": null
+      },
+      "decision": {
+        "kind": "accept",
+        "strength": "inferred",
+        "reasons": [
+          {
+            "code": "said",
+            "values": {
+              "text": "文案修订符合 copy 规则"
+            }
+          }
+        ],
+        "ticketId": "c0db9df1186ede95bd46f42e7cf159f1",
+        "wouldAccept": false
+      },
+      "ticket": {
+        "id": "c0db9df1186ede95bd46f42e7cf159f1",
+        "mandate": {
+          "strength": "inferred",
+          "via": "admission",
+          "rules": [
+            "copy"
+          ],
+          "scope": "改副标题"
+        },
+        "assignments": [
+          {
+            "id": "9ef8bc1722bb2d824cc08dfcc7dfc54c",
+            "state": "running"
+          }
+        ]
+      }
+    },
+    "explicit": {
+      "mode": "observe",
+      "trigger": {
+        "id": "e040160abb22dec74e2d6da62b11ab7e",
+        "text": "把副标题改成“浏览网页”",
+        "thread": "feishu:oc_team:om_3",
+        "sender": "ou_alice",
+        "addressed": "mention"
+      },
+      "decision": {
+        "kind": "accept",
+        "strength": "explicit",
+        "reasons": [
+          {
+            "code": "explicitRouted"
+          }
+        ],
+        "ticketId": "aeefe9ccb70695b27ae5ace4168f67a6",
+        "wouldAccept": false
+      },
+      "ticket": {
+        "id": "aeefe9ccb70695b27ae5ace4168f67a6",
+        "mandate": {
+          "strength": "explicit",
+          "via": "addressed",
+          "rules": [],
+          "scope": "文案修订"
+        },
+        "assignments": [
+          {
+            "id": "e27bbc2f1396c42538da9c30f4af7e3a",
+            "state": "running"
+          }
+        ]
+      }
+    },
+    "followUp": {
+      "trigger": {
+        "id": "3414935c600c9f24ed522cbc43361655",
+        "text": "把副标题改成“浏览网页”",
+        "thread": "feishu:oc_team:om_3",
+        "sender": "ou_alice",
+        "addressed": null
+      },
+      "ticketId": "aeefe9ccb70695b27ae5ace4168f67a6",
+      "deliveredTriggerId": "3414935c600c9f24ed522cbc43361655",
+      "evaluationId": null,
+      "newDecisions": 0,
+      "newTickets": 0
+    },
+    "restart": {
+      "before": {
+        "ticketId": "aeefe9ccb70695b27ae5ace4168f67a6",
+        "assignments": [
+          {
+            "id": "e27bbc2f1396c42538da9c30f4af7e3a",
+            "state": "running"
+          }
+        ]
+      },
+      "after": {
+        "ticketId": "aeefe9ccb70695b27ae5ace4168f67a6",
+        "assignments": [
+          {
+            "id": "e27bbc2f1396c42538da9c30f4af7e3a",
+            "state": "ended",
+            "endedReason": "hostRestarted"
+          },
+          {
+            "id": "eb06c273174e00b745b6b8d7b1c233d7",
+            "state": "running"
+          }
+        ]
+      },
+      "recoveryNoteDelivered": "The host restarted during this ticket. Inspect the current worktree, git history and GitHub state before continuing. Do not repeat an already completed external operation. Finish the original assignment and report its status."
+    }
+  }
+}

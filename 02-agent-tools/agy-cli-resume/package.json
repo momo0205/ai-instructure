@@ -1,0 +1,12 @@
+{
+  "name": "agy-powertools-mods-cli-resume",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Export Antigravity conversations as Codex-style CLI resume commands (cd '<workspace>' && agy --resume <id>) with automatic Desktop-to-CLI session bridging.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

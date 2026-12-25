@@ -20,6 +20,26 @@ workspace:
   bootstrap: ./bootstrap.sh
 
 projects:
+  - id: ironmao-games
+    name: IronMao 游戏原型
+    path: 06-game
+    kind: external
+    remote: https://github.com/momo0205/ironmao-games
+    runtime: javascript
+    entry: nye-dinner/README.md
+    state: active
+    notes: 独立私有仓。源码、概念图和验收快照一起维护。
+
+  - id: ironmao-ai-assets
+    name: IronMao 个人 AI 书架
+    path: 07-ai-assets
+    kind: external
+    remote: https://github.com/momo0205/ironmao-ai-assets
+    runtime: static
+    entry: index.html
+    state: active
+    notes: 独立私有仓。恢复包另存，不随仓库拉取。
+
   # ---------- 05 移动端 ----------
   - id: mira-flutter
     name: Mira Flutter 客户端
@@ -77,6 +97,7 @@ projects:
     name: Evidence Lab 研究实验室
     path: 04-applications/evidence-lab-v2
     kind: external
+    remote: https://github.com/momo0205/evidence-lab-v2
     runtime: python
     entry: README.md
     run: python3.13 -m pytest -q
@@ -141,7 +162,8 @@ projects:
     remote: https://github.com/momo0205/agent-evidence-lab
     entry: README.md
     run: ./mvnw test
-    state: active
+    state: archived
+    notes: 旧版 Java 研究项目，保留原仓；现行实现见 evidence-lab-v2。
 
   - id: mira
     name: Mira 投研协议（第三方）
@@ -206,7 +228,27 @@ projects:
     entry: docs/kstack/rea-ai-reverse-engineering.md
     state: reference
 
+  - id: superagent-replay
+    name: DeepSeek Super-agent 离线回放
+    path: 03-research/superagent-replay
+    kind: local
+    runtime: node
+    entry: run.mjs
+    run: node run.mjs
+    state: reference
+    notes: 固定版本的上游 Runtime 与 SQLite，模拟飞书、GitHub 和模型输入。
+
   # ---------- 02 Agent 工具 ----------
+  - id: agy-cli-resume
+    name: Antigravity CLI 会话导出插件
+    path: 02-agent-tools/agy-cli-resume
+    kind: local
+    runtime: node-esm
+    entry: install.sh
+    run: npm test && ./install.sh
+    state: active
+    notes: 安装至 ~/.gemini/config/plugins/agy-powertools-mods-cli-resume；支持顶栏按钮、右键菜单与 /cli-resume
+
   - id: drawio-generator
     name: 自然语言转 draw.io
     path: 02-agent-tools/drawio-generator
